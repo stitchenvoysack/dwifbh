@@ -1,0 +1,15 @@
+{
+  "name": "sparkcord-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/index.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "sparkcord": "file:.."
+  }
+}

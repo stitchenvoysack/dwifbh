@@ -1,0 +1,74 @@
+{
+  "name": "sparkcord",
+  "version": "1.7.0",
+  "description": "File-based Discord.js v14 framework. Slash, prefix, events, cooldowns, permissions.",
+  "keywords": [
+    "discord",
+    "discord.js",
+    "bot",
+    "framework",
+    "slash-commands",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "Batuhan (KodYazicam) <https://github.com/KodYazicam>",
+  "homepage": "https://github.com/KodYazicam/sparkcord",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KodYazicam/sparkcord.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KodYazicam/sparkcord/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "sparkcord": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "scripts",
+    "templates",
+    "docs",
+    "assets",
+    "examples",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "discord.js": "^14.28.1",
+    "marked": "^18.4.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "docs:build": "node scripts/build-docs.mjs",
+    "prepare": "node ./scripts/prepare.mjs",
+    "test": "npm run typecheck && vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck:src",
+    "typecheck:src": "tsc -p tsconfig.strict.json --noEmit",
+    "test:coverage": "vitest run --coverage"
+  }
+}
